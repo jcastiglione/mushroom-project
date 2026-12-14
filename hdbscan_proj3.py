@@ -1,13 +1,8 @@
 import pandas as pd
 import hdbscan
 
-pois_train = pd.read_csv('data/mushroom_poisonous_train.csv')
-pois_test = pd.read_csv('data/mushroom_poisonous_test.csv')
-habi_train = pd.read_csv('data/mushroom_habitat_train.csv')
-habi_test = pd.read_csv('data/mushroom_habitat_test.csv')
-
-pois = pd.concat([pois_train, pois_test], ignore_index=True)
-habi = pd.concat([habi_train, habi_test], ignore_index=True)
+pois = pd.read_csv('data/mushroom_poisonous.csv')
+habi_train = pd.read_csv('data/mushroom_habitat.csv')
 
 clusterer = hdbscan.HDBSCAN(min_cluster_size = 10,
                             min_samples = 3,
